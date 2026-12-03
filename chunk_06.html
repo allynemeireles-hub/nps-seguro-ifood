@@ -1,1 +1,31 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Painel NPS</title></head><body><p>Conteúdo temporariamente indisponível.</p></body></html>
+
+        
+        <!-- Análise Qualitativa -->
+        <div class="section-title">Análise Qualitativa</div>
+        <div class="card">
+            <div class="card-title">Comentários recentes de detratores</div>
+            <div class="table-wrap"><table class="qual-table"><thead><tr><th>Comentário</th><th>Cobertura</th><th>Sinistro</th><th>Data</th></tr></thead><tbody>
+                <tr><td>Na verdade, foi tudo rápido, a plataforma e pessoas todas ótimas</td><td>DIT</td><td>13987</td><td>21/08/2026</td></tr>
+                <tr><td>Fiquei mais de 100 dias esperando, não recebi comunicação e quando soube da decisão já era tarde</td><td>IPA</td><td>14225</td><td>20/08/2026</td></tr>
+                <tr><td>O processo foi confuso e ninguém explicou o que estava acontecendo</td><td>DMHO</td><td>14408</td><td>18/08/2026</td></tr>
+                <tr><td>Enviei todos os documentos, mas meu pedido foi recusado sem explicação clara</td><td>DIT</td><td>14561</td><td>16/08/2026</td></tr>
+            </tbody></table></div>
+        </div>
+        
+        <footer class="muted" style="text-align:center;padding:20px">Fonte: NPS base full MetLife × iFood</footer>
+    </div>
+    
+    <script>
+        Chart.register(ChartDataLabels);
+        const labelsMoM = ["mar./26", "abr./26", "mai./26", "jun./26", "jul./26", "ago./26"];
+        new Chart(document.getElementById('chartMoM'), {
+            type:'bar', data:{labels:labelsMoM,datasets:[{label:'NPS',data:[18,16,22,20,8,15],backgroundColor:'#3b82f6',borderRadius:4}]},
+            options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{weight:'bold'},formatter:v=>v>0?'+'+v:v}},scales:{y:{min:-100,max:100,ticks:{stepSize:25}}}}
+        });
+        new Chart(document.getElementById('chartWoW'), {
+            type:'line', data:{labels:["13/07–19/07", "20/07–26/07", "27/07–02/08", "03/08–09/08", "10/08–16/08", "17/08–21/08"],datasets:[{label:'NPS',data:[5,12,15,18,14,13],borderColor:'#10b981',backgroundColor:'#10b98120',fill:true,tension:.3}]},
+            options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{align:'top',font:{weight:'bold'},formatter:v=>v>0?'+'+v:v}},scales:{y:{min:-100,max:100,ticks:{stepSize:25}}}}
+        });
+    </script>
+</body>
+</html>
