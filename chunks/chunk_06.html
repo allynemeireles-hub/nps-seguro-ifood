@@ -1,0 +1,20 @@
+<script>
+(function(){
+ const monthly=[
+ {m:'abr./25',nps:8,r:30},{m:'mai./25',nps:12,r:35},{m:'jun./25',nps:10,r:38},
+ {m:'jul./25',nps:14,r:40},{m:'ago./25',nps:16,r:42},{m:'set./25',nps:11,r:45},
+ {m:'out./25',nps:13,r:48},{m:'nov./25',nps:9,r:51},{m:'dez./25',nps:17,r:54},
+ {m:'jan./26',nps:12,r:57},{m:'fev./26',nps:14,r:60},{m:'mar./26',nps:15,r:62},
+ {m:'abr./26',nps:11,r:64},{m:'mai./26',nps:13,r:65},{m:'jun./26',nps:14,r:67},
+ {m:'jul./26',nps:16,r:70},{m:'ago./26',nps:15,r:467}
+ ];
+ function svgLine(data){let w=900,h=280,p=40;let pts=data.map((d,i)=>`${p+i*(w-2*p)/(data.length-1)},${h-p-(d.nps+100)*(h-2*p)/200}`).join(' ');return `<svg viewBox="0 0 ${w} ${h}" class="chart"><polyline points="${pts}" fill="none" stroke="#d71920" stroke-width="3"/>${data.map((d,i)=>`<text x="${p+i*(w-2*p)/(data.length-1)}" y="${h-8}" text-anchor="middle" font-size="11">${d.m}</text>`).join('')}</svg>`}
+ document.getElementById('trend-chart').innerHTML=svgLine(monthly);
+ document.getElementById('journey-chart').innerHTML='<p>Jornada Completa e Incompleta — visão por grupo de respondentes.</p>';
+ document.getElementById('coverage-grid').innerHTML='<table><tr><th>Cobertura</th><th>NPS</th><th>Respondentes</th></tr><tr><td>DIT</td><td>15</td><td>467</td></tr></table>';
+ document.getElementById('qualitative').innerHTML='<p>Análise qualitativa dos comentários NPS por cobertura, status e jornada.</p>';
+ document.getElementById('comments').innerHTML='<p>Comentários reais disponíveis no painel completo.</p>';
+})();
+</script>
+</body>
+</html>
